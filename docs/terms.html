@@ -4,19 +4,43 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Terms &amp; Refund Policy — ExtShip MV3 Starter Kit</title>
-  <style>body{margin:0;background:#0a0d15;color:#eef2f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.7}.c{max-width:760px;margin:0 auto;padding:36px 20px}a{color:#f59e0b}p,li{color:#97a5bf}</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#09090b;--surface:#0f0f12;--border:#222228;--text:#fafafa;--muted:#a1a1aa;--accent:#f59e0b;--accent2:#f97316;--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;
+      background-image:radial-gradient(60% 35% at 50% -5%,rgba(245,158,11,.12),transparent 70%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,44px 44px,44px 44px;background-repeat:no-repeat,repeat,repeat}
+    .c{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+    a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(245,158,11,.3);transition:color .15s,border-color .15s}
+    a:hover{color:var(--accent2);border-color:var(--accent2)}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+    .back{display:inline-block;font-family:var(--mono);font-size:13px;margin-bottom:36px;border-bottom:0;color:var(--muted)}
+    .back:hover{color:var(--accent)}
+    .doc{background:linear-gradient(180deg,#101013,#0c0c0f);border:1px solid var(--border);border-radius:16px;padding:40px 40px 32px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+    h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.03em;line-height:1.15;margin:0 0 14px;background:linear-gradient(180deg,#fff 40%,#a1a1aa);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h2{font-size:18px;letter-spacing:-.01em;margin:36px 0 10px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--mono);font-weight:500;color:#fff}
+    p,li{color:var(--muted);font-size:15.5px}
+    p{margin:0 0 14px}
+    strong{color:#e4e4e7}
+    .meta{font-family:var(--mono);font-size:13px}
+    @media(max-width:520px){.doc{padding:26px 20px 18px}}
+  </style>
 </head>
 <body>
   <div class="c">
-    <p><a href="index.html">&larr; Back to ExtShip Kit</a></p>
+    <p><a class="back" href="index.html">&larr; Back to ExtShip Kit</a></p>
+    <div class="doc">
     <h1>Terms of Service &amp; Refund Policy</h1>
-    <p><strong>Effective Date:</strong> December 15, 2026</p>
+    <p class="meta"><strong>Effective Date:</strong> December 15, 2026</p>
     <h2>1. Commercial License</h2>
     <p>Purchasing ExtShip MV3 Starter Kit ($39 one-time) grants you a perpetual, non-exclusive license to use and modify the included source code and scripts to build unlimited personal and commercial browser extensions. You may not resell or redistribute the starter kit itself as a competing boilerplate.</p>
     <h2>2. Refund Policy (Digital Source Code)</h2>
     <p>Because ExtShip delivers complete downloadable source code immediately upon purchase, <strong>all sales are final once downloaded</strong>. Refunds are issued only for duplicate charges, billing errors, or inaccessible/corrupted archives that we cannot resolve (or as required by applicable local law through our Merchant of Record, Dodo Payments).</p>
     <h2>3. Support</h2>
     <p>Questions or broken download links? Open an issue at <a href="https://github.com/swarajt2/extship/issues">github.com/swarajt2/extship/issues</a>.</p>
+    </div>
   </div>
 </body>
 </html>
