@@ -8,49 +8,99 @@
   <link rel="canonical" href="https://swarajt2.github.io/extship/" />
   <meta property="og:title" content="ExtShip — Ship Paid Chrome, Edge & Firefox Extensions in an Afternoon" />
   <meta property="og:description" content="Zero-dependency MV3 boilerplate + Dodo Payments MoR + Offline ECDSA P-256 keys + Automated Firefox AMO v5 publisher + Free Manifest Validator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#0a0d15; --surface:#121826; --surface2:#182136; --border:#25314b; --text:#eef2f8; --muted:#97a5bf; --accent:#f59e0b; --blue:#60a5fa; --ok:#4ade80; --err:#f87171; --grad:linear-gradient(135deg,#f59e0b,#ea580c); }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
-    .container { max-width:1000px; margin:0 auto; padding:24px 20px; }
-    nav { display:flex; justify-content:space-between; align-items:center; padding:8px 0 32px; flex-wrap:wrap; gap:12px; }
-    .logo { font-weight:800; font-size:20px; display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
-    .logo-mark { background:var(--grad); padding:4px 9px; border-radius:9px; font-family:ui-monospace,monospace; font-size:14px; color:#111; }
-    nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:14px; font-weight:500; }
-    nav a:hover { color:#fff; }
-    .hero { text-align:center; padding:16px 0 40px; }
-    .pill { display:inline-block; background:rgba(245,158,11,.14); border:1px solid rgba(245,158,11,.38); color:var(--accent); padding:5px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
-    h1 { font-size:clamp(30px,5vw,48px); line-height:1.12; margin:0 0 16px; letter-spacing:-0.025em; }
-    .sub { max-width:670px; margin:0 auto 28px; color:var(--muted); font-size:17px; }
-    .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 22px; border-radius:10px; font-weight:700; text-decoration:none; font-size:15px; border:1px solid var(--border); color:#fff; background:var(--surface); cursor:pointer; }
-    .btn.primary { background:var(--grad); color:#111; border-color:rgba(255,255,255,.15); box-shadow:0 8px 26px rgba(245,158,11,.28); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin:36px 0; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
-    .card h3 { margin:0 0 8px; font-size:17px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .tool { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:24px; margin:44px 0; }
-    .tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:16px; }
-    textarea { width:100%; min-height:220px; padding:12px; border-radius:10px; border:1px solid var(--border); background:#080b12; color:#dbeafe; font-family:ui-monospace,monospace; font-size:12px; }
-    .check-list { display:grid; gap:8px; }
-    .chk-row { padding:9px 12px; border-radius:8px; background:#0c111c; border:1px solid var(--border); font-size:13px; }
-    .chk-row.ok { border-color:rgba(74,222,128,.35); color:#bbf7d0; }
-    .chk-row.warn { border-color:rgba(245,158,11,.45); color:#fde68a; }
-    .chk-row.err { border-color:rgba(248,113,113,.45); color:#fecaca; }
-    .price-wrap { max-width:520px; margin:28px auto 52px; background:var(--surface); border:1px solid var(--accent); border-radius:18px; padding:28px; box-shadow:0 0 0 1px rgba(245,158,11,.3); }
-    .price { font-size:40px; font-weight:800; }
-    .price span { font-size:15px; font-weight:500; color:var(--muted); }
-    ul.feats { list-style:none; padding:0; margin:16px 0 22px; display:grid; gap:9px; font-size:14px; color:var(--muted); }
-    ul.feats li::before { content:"✓ "; color:var(--ok); font-weight:700; }
-    footer { border-top:1px solid var(--border); padding:24px 0; color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
-    footer a { color:var(--muted); }
+    :root{--bg:#09090b;--surface:#0f0f12;--surface2:#141418;--border:#222228;--border2:#2e2e36;--text:#fafafa;--muted:#a1a1aa;--dim:#71717a;--accent:#f59e0b;--accent2:#f97316;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--grad:linear-gradient(135deg,#f59e0b,#f97316);--mono:"JetBrains Mono","Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
+      background-image:radial-gradient(60% 40% at 50% -5%,rgba(245,158,11,.14),transparent 70%),radial-gradient(40% 30% at 90% 15%,rgba(249,115,22,.07),transparent 70%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;background-repeat:no-repeat,no-repeat,repeat,repeat}
+    a{transition:color .15s,background .15s,border-color .15s,transform .15s,box-shadow .15s}
+    code{font-family:var(--mono);font-size:.88em;background:rgba(245,158,11,.09);color:#fcd9a0;padding:1px 6px;border-radius:5px;border:1px solid rgba(245,158,11,.15)}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .container{max-width:1080px;margin:0 auto;padding:20px 20px}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:8px 0 40px;flex-wrap:wrap;gap:12px}
+    .logo{font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--mono);letter-spacing:-.01em}
+    .logo-mark{background:var(--grad);padding:3px 8px;border-radius:7px;font-size:12px;color:#09090b;font-weight:800}
+    .nav-links{display:flex;flex-wrap:wrap;gap:4px 2px}
+    nav a:not(.logo){color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:8px}
+    nav a:not(.logo):hover{color:#fff;background:rgba(255,255,255,.05)}
+    .hero{text-align:center;padding:24px 0 56px}
+    .pill{display:inline-block;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);color:#fbbf24;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:500;margin-bottom:22px;font-family:var(--mono)}
+    h1{font-size:clamp(32px,6vw,60px);line-height:1.06;margin:0 auto 20px;letter-spacing:-.035em;font-weight:700;max-width:860px;background:linear-gradient(180deg,#fff 40%,#a1a1aa);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{max-width:680px;margin:0 auto 32px;color:var(--muted);font-size:17px}
+    .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:14.5px;border:1px solid var(--border2);color:#fff;background:var(--surface2);cursor:pointer;font-family:inherit}
+    .btn:hover{border-color:#52525b;background:#1c1c22}
+    .btn.primary{background:var(--grad);color:#09090b;border-color:rgba(255,255,255,.2);box-shadow:0 8px 30px rgba(249,115,22,.25),inset 0 1px 0 rgba(255,255,255,.3)}
+    .btn.primary:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(249,115,22,.38),inset 0 1px 0 rgba(255,255,255,.3);background:var(--grad)}
+    .term-hint{margin-top:26px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+    .term-hint b{color:var(--accent);font-weight:500}
+    .eyebrow{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+    h2.sec{font-size:clamp(24px,3.5vw,34px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+    .sec-sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+    .arch{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin:24px 0 20px}
+    .frame{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+    .frame-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface2);font-family:var(--mono);font-size:12px;color:var(--dim)}
+    .dot{width:10px;height:10px;border-radius:50%;background:#2e2e36}
+    .dot:nth-child(1){background:#f87171}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#4ade80}
+    .frame-bar .t{margin-left:8px}
+    pre.tree{margin:0;padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:var(--muted);overflow-x:auto}
+    .tree .d{color:#fcd9a0}.tree .c{color:var(--dim)}.tree .f{color:#e4e4e7}.tree .h{color:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;transition:border-color .2s,transform .2s,background .2s}
+    .card:hover{border-color:rgba(245,158,11,.4);transform:translateY(-2px);background:var(--surface2)}
+    .card .ico{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:10px;display:block}
+    .card h3{margin:0 0 8px;font-size:16px;letter-spacing:-.01em}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    #included{margin:40px 0 72px}
+    .tool{margin:72px 0}
+    .linter{margin-top:24px}
+    .tool-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+    .pane{min-width:0;display:flex;flex-direction:column}
+    .pane+.pane{border-left:1px solid var(--border)}
+    .pane-h{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11.5px;color:var(--dim);background:#0c0c0f;text-transform:uppercase;letter-spacing:.06em}
+    .pane-h .tab{color:#e4e4e7;text-transform:none;letter-spacing:0}
+    .editor{display:flex;flex:1;background:#0a0a0d}
+    .gutter{font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#3f3f46;text-align:right;padding:14px 10px 14px 12px;user-select:none;border-right:1px solid var(--border);white-space:pre;overflow:hidden}
+    textarea{flex:1;width:100%;min-height:300px;padding:14px;border:0;resize:vertical;background:transparent;color:#e4e4e7;font-family:var(--mono);font-size:12.5px;line-height:1.6;white-space:pre;overflow:auto;tab-size:2}
+    textarea:focus{outline:none;background:rgba(245,158,11,.025)}
+    .run-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--border);background:#0c0c0f}
+    .run-bar .btn{padding:8px 16px;font-size:13px;border-radius:8px}
+    .run-bar kbd,.run-bar span{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+    .check-list{display:grid;gap:0;align-content:start;padding:6px 0;flex:1;background:#0a0a0d;min-height:240px}
+    .chk-row{padding:9px 14px 9px 16px;font-family:var(--mono);font-size:12.5px;line-height:1.5;border-left:2px solid transparent;color:var(--muted);word-break:break-word;transition:background .15s}
+    .chk-row:hover{background:rgba(255,255,255,.03)}
+    .chk-row.ok{border-left-color:var(--ok);color:#bbf7d0}
+    .chk-row.warn{border-left-color:var(--warn);color:#fde68a;background:rgba(251,191,36,.04)}
+    .chk-row.err{border-left-color:var(--err);color:#fecaca;background:rgba(248,113,113,.05)}
+    .status{display:flex;gap:16px;padding:7px 14px;border-top:1px solid var(--border);background:#0c0c0f;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+    .status .e{color:var(--err)}.status .w{color:var(--warn)}.status .o{color:var(--ok)}
+    #pricing{margin:72px 0}
+    .price-wrap{max-width:540px;margin:0 auto;background:linear-gradient(180deg,#131316,#0d0d10);border:1px solid rgba(245,158,11,.45);border-radius:18px;padding:32px;box-shadow:0 0 0 1px rgba(245,158,11,.08),0 30px 80px rgba(249,115,22,.1)}
+    .price-kicker{font-weight:500;color:var(--accent);font-size:12px;font-family:var(--mono);letter-spacing:.05em}
+    .price{font-size:54px;font-weight:700;letter-spacing:-.04em;margin-top:6px}
+    .price span{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;font-family:var(--mono)}
+    ul.feats{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:11px;font-size:14px;color:var(--muted)}
+    ul.feats li{padding-left:24px;position:relative}
+    ul.feats li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700;font-family:var(--mono)}
+    .fine{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--dim);font-family:var(--mono)}
+    .fine a{color:var(--muted)}
+    footer{border-top:1px solid var(--border);padding:28px 0;color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+    @media(max-width:820px){.arch,.tool-grid{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--border)}}
+    @media(max-width:480px){.container{padding:16px 16px}.price{font-size:44px}.price-wrap{padding:24px 20px}nav{padding-bottom:24px}.btn{width:100%}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
   <div class="container">
     <nav>
       <a class="logo" href="index.html"><span class="logo-mark">MV3</span>ExtShip Kit</a>
-      <div>
+      <div class="nav-links">
         <a href="#validator">Free Manifest Validator</a>
         <a href="#included">What's Inside</a>
         <a href="#pricing">Buy Kit ($39)</a>
@@ -60,38 +110,72 @@
 
     <section class="hero">
       <div class="pill">Zero npm Dependencies · Chrome, Edge &amp; Firefox · India &amp; Global MoR Ready</div>
-      <h1>Ship Paid MV3 Browser Extensions in an Afternoon — Not 2 Weeks</h1>
+      <h1>Ship Paid MV3 Browser Extensions in an Afternoon — <em>Not 2 Weeks</em></h1>
       <p class="sub">Skip Manifest V3 boilerplate, store rejections, and Stripe-in-India headaches. ExtShip gives you an AMO-validated MV3 starter, dual licensing (Dodo Payments + offline ECDSA P-256), pure-Node ZIP packaging, and automated Firefox AMO v5 API publishing.</p>
       <div class="cta-row">
         <a class="btn primary" href="https://checkout.dodopayments.com/buy/pdt_0Nu7ArIslAtO8g30FKXJv?quantity=1">Get ExtShip Kit — $39 One-Time</a>
         <a class="btn" href="#validator">Try Free MV3 Pre-Flight Validator</a>
       </div>
+      <div class="term-hint"><b>$</b> node scripts/build-zip.mjs &amp;&amp; node scripts/amo-publish.mjs</div>
     </section>
 
-    <section id="included" class="grid">
-      <div class="card">
-        <h3>0-Error Cross-Browser MV3</h3>
-        <p>Pre-configured for Chrome, Edge, Brave &amp; Firefox 109+ with <code>gecko.id</code>, <code>data_collection_permissions: none</code>, and clean dark-mode popup UI.</p>
+    <section id="included">
+      <p class="eyebrow">// what's inside</p>
+      <h2 class="sec">The whole ship pipeline, in one repo.</h2>
+      <p class="sec-sub">Boilerplate, licensing, builds, tests and store publishing — wired together and ready for Chrome, Edge, Brave and Firefox.</p>
+      <div class="arch">
+        <div class="frame">
+          <div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">extship/ — kit contents</span></div>
+<pre class="tree"><span class="d">extship/</span>
+├── <span class="d">extension/</span>          <span class="c"># MV3 boilerplate (Chrome · Edge · Brave · Firefox)</span>
+│   ├── <span class="f">manifest.json</span>   <span class="c"># gecko.id + data_collection_permissions</span>
+│   └── <span class="f">popup/</span>          <span class="c"># dark-mode popup UI</span>
+├── <span class="d">scripts/</span>
+│   ├── <span class="h">build-zip.mjs</span>   <span class="c"># pure-Node ZIP, no zip binary</span>
+│   ├── <span class="h">dodo-setup.mjs</span>  <span class="c"># Dodo Payments MoR setup</span>
+│   └── <span class="h">amo-publish.mjs</span> <span class="c"># Firefox AMO API v5 publisher</span>
+├── <span class="d">license/</span>
+│   └── <span class="f">ECDSA P-256</span>     <span class="c"># offline CLI key issuer + verifier</span>
+├── <span class="d">tests/</span>              <span class="c"># crypto + ZIP unit tests</span>
+└── <span class="f">STORE-CHECKLIST.md</span>  <span class="c"># store review checklist</span></pre>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr;align-content:start">
+          <div class="card">
+            <span class="ico">01 / manifest</span>
+            <h3>0-Error Cross-Browser MV3</h3>
+            <p>Pre-configured for Chrome, Edge, Brave &amp; Firefox 109+ with <code>gecko.id</code>, <code>data_collection_permissions: none</code>, and clean dark-mode popup UI.</p>
+          </div>
+          <div class="card">
+            <span class="ico">02 / licensing</span>
+            <h3>Dual License Engine</h3>
+            <p>Works with <strong>Dodo Payments</strong> (global + India Merchant of Record) out of the box AND includes an offline <strong>ECDSA P-256</strong> key generator &amp; verifier.</p>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Dual License Engine</h3>
-        <p>Works with <strong>Dodo Payments</strong> (global + India Merchant of Record) out of the box AND includes an offline <strong>ECDSA P-256</strong> key generator &amp; verifier.</p>
-      </div>
-      <div class="card">
-        <h3>Automated AMO v5 Publisher</h3>
-        <p>Zero-dependency Node script signs JWTs, uploads ZIPs, polls Mozilla's linter, creates listings, and pushes updates directly to Firefox Add-ons.</p>
-      </div>
-      <div class="card">
-        <h3>Pure-Node Build &amp; Test Suite</h3>
-        <p>Includes <code>build-zip.mjs</code> (no external zip binary needed), <code>dodo-setup.mjs</code>, automated crypto/ZIP unit tests, and our store review checklist.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="ico">03 / publish</span>
+          <h3>Automated AMO v5 Publisher</h3>
+          <p>Zero-dependency Node script signs JWTs, uploads ZIPs, polls Mozilla's linter, creates listings, and pushes updates directly to Firefox Add-ons.</p>
+        </div>
+        <div class="card">
+          <span class="ico">04 / build &amp; test</span>
+          <h3>Pure-Node Build &amp; Test Suite</h3>
+          <p>Includes <code>build-zip.mjs</code> (no external zip binary needed), <code>dodo-setup.mjs</code>, automated crypto/ZIP unit tests, and our store review checklist.</p>
+        </div>
       </div>
     </section>
 
     <section id="validator" class="tool">
-      <h2 style="margin:0 0 6px;">Free Chrome / Edge / Firefox AMO <code>manifest.json</code> Pre-Flight Validator</h2>
-      <p style="margin:0;color:var(--muted);font-size:14px;">Paste your MV3 <code>manifest.json</code> below to catch the exact issues that trigger Chrome Web Store &amp; Firefox AMO rejections (runs 100% locally in your browser).</p>
-      <div class="tool-grid">
-        <div>
+      <p class="eyebrow">// free tool</p>
+      <h2 class="sec">Free Chrome / Edge / Firefox AMO <code>manifest.json</code> Pre-Flight Validator</h2>
+      <p class="sec-sub" style="margin-bottom:0">Paste your MV3 <code>manifest.json</code> below to catch the exact issues that trigger Chrome Web Store &amp; Firefox AMO rejections (runs 100% locally in your browser).</p>
+      <div class="frame linter">
+        <div class="frame-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">manifest-preflight — linter</span></div>
+        <div class="tool-grid">
+          <div class="pane">
+            <div class="pane-h"><span class="tab">manifest.json</span><span>JSON</span></div>
+            <div class="editor"><div class="gutter" id="gutter" aria-hidden="true">1</div>
           <textarea id="m-in">{
   "manifest_version": 3,
   "name": "MyExtension — Fast Browser Utility",
@@ -105,19 +189,24 @@
       "data_collection_permissions": { "required": ["none"] }
     }
   }
-}</textarea>
-          <button id="run-val" class="btn primary" style="margin-top:10px;padding:9px 16px;font-size:13px;" type="button">Validate Manifest</button>
-        </div>
-        <div>
-          <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;">PRE-FLIGHT RESULTS</div>
-          <div id="val-out" class="check-list"></div>
+}</textarea></div>
+            <div class="run-bar">
+              <button id="run-val" class="btn primary" type="button">▶ Validate Manifest</button>
+              <span>runs locally</span>
+            </div>
+          </div>
+          <div class="pane">
+            <div class="pane-h"><span class="tab">PRE-FLIGHT RESULTS</span><span>problems</span></div>
+            <div id="val-out" class="check-list" aria-live="polite"></div>
+            <div class="status"><span class="e" id="s-err">0 errors</span><span class="w" id="s-warn">0 warnings</span><span class="o" id="s-ok">0 passed</span></div>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="pricing">
       <div class="price-wrap">
-        <div style="font-weight:700;color:var(--accent);font-size:13px;">COMMERCIAL STARTER KIT · UNLIMITED EXTENSIONS</div>
+        <div class="price-kicker">COMMERCIAL STARTER KIT · UNLIMITED EXTENSIONS</div>
         <div class="price">$39 <span>one-time (no subscription)</span></div>
         <ul class="feats">
           <li>Complete zero-dependency MV3 boilerplate (Chrome, Edge, Brave &amp; Firefox)</li>
@@ -128,6 +217,7 @@
           <li>Instant digital ZIP download + commercial license key</li>
         </ul>
         <a class="btn primary" style="width:100%;" href="https://checkout.dodopayments.com/buy/pdt_0Nu7ArIslAtO8g30FKXJv?quantity=1">Buy ExtShip Kit — $39</a>
+        <p class="fine">All sales final once downloaded · <a href="terms.html">Terms &amp; Refunds</a></p>
       </div>
     </section>
 
@@ -177,6 +267,20 @@
     }
     document.getElementById('run-val').onclick = runCheck;
     runCheck();
+  </script>
+  <script>
+    (function () {
+      var ta = document.getElementById('m-in'), g = document.getElementById('gutter'), out = document.getElementById('val-out');
+      function lines() { var n = ta.value.split('\n').length, s = ''; for (var i = 1; i <= n; i++) s += i + '\n'; g.textContent = s.trim(); g.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)'; }
+      function stats() {
+        document.getElementById('s-err').textContent = out.querySelectorAll('.err').length + ' errors';
+        document.getElementById('s-warn').textContent = out.querySelectorAll('.warn').length + ' warnings';
+        document.getElementById('s-ok').textContent = out.querySelectorAll('.ok').length + ' passed';
+      }
+      ta.addEventListener('input', lines); ta.addEventListener('scroll', function () { g.style.transform = 'translateY(' + (-ta.scrollTop) + 'px)'; });
+      new MutationObserver(stats).observe(out, { childList: true });
+      lines(); stats();
+    })();
   </script>
 </body>
 </html>
